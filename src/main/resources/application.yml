@@ -1,0 +1,23 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: PRODUCTOS
+
+  datasource:
+    # Apuntamos al puerto 3307 y le decimos que cree su propia BD de productos
+    url: jdbc:mysql://localhost:3307/minimarket_productos?createDatabaseIfNotExist=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
